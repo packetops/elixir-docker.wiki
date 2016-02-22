@@ -1,3 +1,3 @@
 Welcome to the elixir-docker Wiki! 
 
-* [Getting set-up with docker-machine](getting-set-up-with-docker-machine-notes)
+* [Running docker instances on OSX using docker machine](../Running-docker-instances-on-OSX-using-docker-machine)
