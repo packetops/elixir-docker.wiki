@@ -98,9 +98,11 @@ Provided you have an Internet connection you can just run the following commands
 If you want more fine grained control over this process (such as running your own repository server) see the docker documentation for [`docker pull`](https://docs.docker.com/engine/reference/commandline/pull/) and [running your own docker repository](https://docs.docker.com/docker-trusted-registry/overview/).
 
 
-## Finally executing a docker image 
+## Executing a docker image 
 
-We can just restart this existing docker image
+In my case I am just restarting (it runs once and terminates) my existing docker image.
+In your case the image may be pulled automatically from the docker repository server.
+
 
 ```
 [%]docker run packetops/hello-world
