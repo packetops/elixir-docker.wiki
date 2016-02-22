@@ -28,7 +28,7 @@ Detecting the provisioner...
 Started machines may have new IP addresses. You may need to re-run the `docker-machine env` command.
 ```
 
-## Trying (unsucessfully to retrieve the approprate environment variables.
+## Trying (unsucessfully) to retrieve the approprate environment variables.
 
 When we try to grab the correct environmental variables we get an error message indicating that our PKI credentials are invalid, an operation needs to be performed upon the VM in order to generate the correct shared credentials.
 
