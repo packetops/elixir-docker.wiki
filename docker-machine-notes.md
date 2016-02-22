@@ -24,12 +24,19 @@ Detecting the provisioner...
 Started machines may have new IP addresses. You may need to re-run the `docker-machine env` command.
 ```
 
+## Trying (unsucessfully to retrieve the approprate environment variables.
+
+When we try to grab the correct environmental variables we get an error message indicating that our PKI credentials are invalid, an operation needs to be performed upon the VM in order to generate the correct shared credentials.
+
 ```
 [%]docker-machine env local
 Error checking TLS connection: Error checking and/or regenerating the certs: There was an error validating certificates for host "192.168.103.138:2376": x509: certificate is valid for 192.168.103.137, not 192.168.103.138
 You can attempt to regenerate them using 'docker-machine regenerate-certs [name]'.
 Be advised that this will trigger a Docker daemon restart which will stop running containers.
 ```
+
+
+
 
 ```
 [%]docker-machine regenerate-certs local
