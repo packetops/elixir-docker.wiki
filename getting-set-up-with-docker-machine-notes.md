@@ -93,16 +93,14 @@ a806ece8493a        packetops/hello-world   "bash"  8 days ago  Exited (0) 8 day
 We can see from the command output that an instance is available to stopped.
 Your your output may be completely different but regardless of whether that container is on your machine - the image (`packetops/hello-world`) has been published to a public docker repository (https://hub.docker.com/r/packetops/hello-world/).
 
-Provided you have an Internet connection you can just run the following commands and the instance will be pulled down on demand without necessitating any further on your part.
+Provided you have an Internet connection you can just run the following commands and the instance will be pulled down on demand without necessitating any further action on your part.
 
-If you want more fine grained control over this process (such as running your own repository server) see the docker documentation for [`docker pull`](https://docs.docker.com/engine/reference/commandline/pull/) and [running your own docker repository](https://docs.docker.com/docker-trusted-registry/overview/).
+If you want finer grained control over this process (such as running your own repository server) see the docker documentation for [`docker pull`](https://docs.docker.com/engine/reference/commandline/pull/) and [running your own docker repository](https://docs.docker.com/docker-trusted-registry/overview/).
 
 
 ## Executing a docker image 
 
-In my case I am just restarting (it runs once and terminates) my existing docker image.
-In your case the image may be pulled automatically from the docker repository server.
-
+I am just re-executing my existing docker image but in the readers case the image may be pulled down from the public docker repository server and cached locally. 
 
 ```
 [%]docker run packetops/hello-world
@@ -127,3 +125,7 @@ Share images, automate workflows, and more with a free Docker Hub account:
 For more examples and ideas, visit:
  https://docs.docker.com/userguide/
 ```
+
+# Questions ?
+
+
