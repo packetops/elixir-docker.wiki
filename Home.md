@@ -1,3 +1,3 @@
 Welcome to the elixir-docker Wiki! 
 
-* [docker-machine-notes](docker-machine-notes)
+* [Getting set-up with docker-machine](getting-set-up-with-docker-machine-notes)
