@@ -1,11 +1,8 @@
-# Getting started 
-
-
-##  Booting docker-machine
+### Booting docker-machine
 
 The process we are going to follow is that we boot (or access a running instance) a docker-machine VM. We then run a docker image via the docker daemon on the docker-machine. Is that clear? Three layers of indirection (unless you run Linux).
 
-## Discovering the environment
+### Discovering the environment
 
 Lets see if we can retrieve a configuration from a running docker-machine instance..
 
@@ -16,7 +13,7 @@ Error checking TLS connection: Host is not running
 
 We received an error, the host is not running.. Lets do something to fix that.
 
-## Starting the VM 
+### Starting the VM 
 
 We issue the command to start a docker-machine instance called 'local'.
 
@@ -31,7 +28,7 @@ Detecting the provisioner...
 Started machines may have new IP addresses. You may need to re-run the `docker-machine env` command.
 ```
 
-## Failing to retrieve the environment variables.
+### Failing to retrieve the environment variables.
 
 When we try to grab the correct environmental variables we receive an error message indicating that our PKI credentials are invalid, an operation needs to be performed upon the VM in order to generate the correct shared credentials.
 
@@ -44,7 +41,7 @@ Be advised that this will trigger a Docker daemon restart which will stop runnin
 
 Docker relies heavily upon Public Key Infrastructure - learning more could be a homework exercise for the more enthusiastic reader.
 
-## Regenerating the shared credentials on host and VM
+### Regenerating the shared credentials on host and VM
 
 ```
 [%]docker-machine regenerate-certs local
@@ -57,7 +54,7 @@ Copying certs to the remote machine...
 Setting Docker configuration on the remote daemon...
 ```
 
-## Successfully retrieving the `docker-machine` environmental variables.
+### Successfully retrieving the `docker-machine` environmental variables.
 
 ```
 [%]docker-machine env local
@@ -69,7 +66,7 @@ export DOCKER_MACHINE_NAME="local"
 # eval $(docker-machine env local)
 ```
 
-## Evaluating the environment variables
+### Evaluating the environment variables
 
 We evaluate the environment variables in order that docker knows the correct endpoints and credentials in order to run docker containers.
 
@@ -77,7 +74,7 @@ We evaluate the environment variables in order that docker knows the correct end
 [%]eval $(docker-machine env local)
 ```
 
-## Verifying the environment is configured correctly
+### Verifying the environment is configured correctly
 
 In order to verify that the environment is configured correctly lets run a docker command. 
 The command will be forwarded to the docker daemon running within the docker-machine VM.
@@ -98,7 +95,7 @@ Provided you have an Internet connection you can just run the following commands
 If you want finer grained control over this process (such as running your own repository server) see the docker documentation for [`docker pull`](https://docs.docker.com/engine/reference/commandline/pull/) and [running your own docker repository](https://docs.docker.com/docker-trusted-registry/overview/).
 
 
-## Executing a docker image 
+### Executing a docker image 
 
 I am just re-executing my existing docker image. 
 In the readers case, however - the image will most probably be retrieved from the public docker repository and cached locally. 
@@ -129,4 +126,4 @@ For more examples and ideas, visit:
 
 # Questions ?
 
-
+* how do I shut down the docker-machine VM ?
