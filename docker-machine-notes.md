@@ -35,8 +35,7 @@ You can attempt to regenerate them using 'docker-machine regenerate-certs [name]
 Be advised that this will trigger a Docker daemon restart which will stop running containers.
 ```
 
-
-
+## Regenerating the shared credentials on host and VM
 
 ```
 [%]docker-machine regenerate-certs local
@@ -49,6 +48,8 @@ Copying certs to the remote machine...
 Setting Docker configuration on the remote daemon...
 ```
 
+## Finally retrieving the correct environmental variables.
+
 ```
 [%]docker-machine env local
 export DOCKER_TLS_VERIFY="1"
@@ -59,15 +60,23 @@ export DOCKER_MACHINE_NAME="local"
 # eval $(docker-machine env local)
 ```
 
+## Setting the current environment with those credentials
+
 ```
 [%]eval $(docker-machine env local)
 ```
+
+## Listing docker instances running on the VM host
 
 ```
 [%]docker ps -a
 CONTAINER ID        IMAGE                   COMMAND CREATED     STATUS                   PORTS NAMES
 a806ece8493a        packetops/hello-world   "bash"  8 days ago  Exited (0) 8 days ago          gloomy_spence
 ```
+
+## Finally executing a docker image 
+
+We can just restart this existing docker image
 
 ```
 [%]docker run packetops/hello-world
