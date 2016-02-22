@@ -91,7 +91,7 @@ a806ece8493a        packetops/hello-world   "bash"  8 days ago  Exited (0) 8 day
 ```
 
 We can see from the command output that an instance is available to stopped.
-Your your output may be completely different but regardless of whether that container is on your machine - the image (`packetops/hello-world`) has been published to a public docker repository [hub.docker.com](https://hub.docker.com/r/packetops/hello-world/).
+Your your output may be completely different but regardless of whether that container is on your machine - the image (`packetops/hello-world`) has been published to a public docker repository [https://hub.docker.com/r/packetops/hello-world/].
 
 Provided you have an Internet connection you can just run the following commands and the instance will be pulled down on demand without necessitating any further on your part.
 
