@@ -5,7 +5,7 @@
 
 The process we are going to follow is that we boot (or access a running instance) a docker-machine VM. We then run a docker image via the docker daemon on the docker-machine. Is that clear? Three layers of indirection (unless you run Linux).
 
-## Discover the environment
+## Discovering the environment
 
 Lets see if we can retrieve a configuration from a running docker-machine instance..
 
@@ -31,7 +31,7 @@ Detecting the provisioner...
 Started machines may have new IP addresses. You may need to re-run the `docker-machine env` command.
 ```
 
-## Trying (unsuccessfully) to retrieve the appropriate environment variables.
+## Failing to retrieve the environment variables.
 
 When we try to grab the correct environmental variables we receive an error message indicating that our PKI credentials are invalid, an operation needs to be performed upon the VM in order to generate the correct shared credentials.
 
@@ -42,7 +42,7 @@ You can attempt to regenerate them using 'docker-machine regenerate-certs [name]
 Be advised that this will trigger a Docker daemon restart which will stop running containers.
 ```
 
-Docker makes a lot of use of PKI. But more on that in a later tutorial.
+Docker relies heavily upon Public Key Infrastructure - learning more could be a homework exercise for the more enthusiastic reader.
 
 ## Regenerating the shared credentials on host and VM
 
@@ -57,7 +57,7 @@ Copying certs to the remote machine...
 Setting Docker configuration on the remote daemon...
 ```
 
-## Finally retrieving the correct environmental variables.
+## Successfully retrieving the `docker-machine` environmental variables.
 
 ```
 [%]docker-machine env local
@@ -69,13 +69,20 @@ export DOCKER_MACHINE_NAME="local"
 # eval $(docker-machine env local)
 ```
 
-## Setting the current environment with those credentials
+## Evaluating the environment variables
+
+We evaluate the environment variables in order that docker knows the correct endpoints and credentials in order to run docker containers.
 
 ```
 [%]eval $(docker-machine env local)
 ```
 
-## Listing docker instances running on the VM host
+## Verifying the environment is configured correctly
+
+In order to verify that the environment is configured correctly lets run a docker command. 
+The command will be forwarded to the docker daemon running within the docker-machine VM.
+As a useful example, lets try listing docker instances running on the VM host.
+We provide the `-a` flag in order to also list stopped instances.
 
 ```
 [%]docker ps -a
@@ -83,7 +90,13 @@ CONTAINER ID        IMAGE                   COMMAND CREATED     STATUS          
 a806ece8493a        packetops/hello-world   "bash"  8 days ago  Exited (0) 8 days ago          gloomy_spence
 ```
 
-We can see that an instance is available to run (your output may be different). That image (`packetops/hello-world`) has been published to a public docker repository [hub.docker.com](https://hub.docker.com/r/packetops/hello-world/) so provided you have an Internet connection it will be pulled down upon demand without necessitating any intervention on your part.
+We can see from the command output that an instance is available to stopped.
+Your your output may be completely different but regardless of whether that container is on your machine - the image (`packetops/hello-world`) has been published to a public docker repository [hub.docker.com](https://hub.docker.com/r/packetops/hello-world/).
+
+Provided you have an Internet connection you can just run the following commands and the instance will be pulled down on demand without necessitating any further on your part.
+
+If you want more fine grained control over this process (such as running your own repository server) see the docker documentation for [`docker pull`](https://docs.docker.com/engine/reference/commandline/pull/) and [running your own docker repository](https://docs.docker.com/docker-trusted-registry/overview/).
+
 
 ## Finally executing a docker image 
 
