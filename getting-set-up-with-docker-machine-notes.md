@@ -100,8 +100,8 @@ If you want finer grained control over this process (such as running your own re
 
 ## Executing a docker image 
 
-I am just re-executing my existing docker image but in the readers case the image may be pulled down from the public docker repository server and cached locally. 
-
+I am just re-executing my existing docker image. 
+However in the readers case the image may be pulled down from the public docker repository server and cached locally. 
 ```
 [%]docker run packetops/hello-world
 
