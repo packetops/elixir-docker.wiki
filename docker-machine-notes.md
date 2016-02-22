@@ -1,5 +1,9 @@
-# Getting started - booting docker-machine and running a docker image
+# Getting started 
 
+
+##  booting docker-machine and running a docker image
+
+The process we are going to follow is that we boot (or access a running instance) a docker-machine VM.
 
 ## Lets see if we can retrieve a running environment
 
