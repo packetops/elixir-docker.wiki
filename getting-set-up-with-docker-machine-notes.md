@@ -1,23 +1,26 @@
 # Getting started 
 
 
-##  booting docker-machine and running a docker image
+##  Booting docker-machine
 
-The process we are going to follow is that we boot (or access a running instance) a docker-machine VM.
+The process we are going to follow is that we boot (or access a running instance) a docker-machine VM. We then run a docker image via the docker daemon on the docker-machine. Is that clear? Three layers of indirection (unless you run Linux).
 
-## Lets see if we can retrieve a running environment
+## Discover the environment
 
-Failure - the host is not running
+Lets see if we can retrieve a configuration from a running docker-machine instance..
 
 ```
 [%]docker-machine env local
 Error checking TLS connection: Host is not running
 ```
 
+We received an error, the host is not running.. Lets do something to fix that.
+
 ## Starting the VM 
 
 We issue the command to start a docker-machine instance called 'local'.
-The last output from the command indicates that an extra step needs to be executed in order to communicate with the VM docker daemon process. 
+
+The final line of command output indicates that we need to perform an extra step in order to communicate from the host to the VM docker daemon process. 
 
 ```
 [%]docker-machine start local
@@ -28,9 +31,9 @@ Detecting the provisioner...
 Started machines may have new IP addresses. You may need to re-run the `docker-machine env` command.
 ```
 
-## Trying (unsucessfully) to retrieve the approprate environment variables.
+## Trying (unsuccessfully) to retrieve the appropriate environment variables.
 
-When we try to grab the correct environmental variables we get an error message indicating that our PKI credentials are invalid, an operation needs to be performed upon the VM in order to generate the correct shared credentials.
+When we try to grab the correct environmental variables we receive an error message indicating that our PKI credentials are invalid, an operation needs to be performed upon the VM in order to generate the correct shared credentials.
 
 ```
 [%]docker-machine env local
@@ -38,6 +41,8 @@ Error checking TLS connection: Error checking and/or regenerating the certs: The
 You can attempt to regenerate them using 'docker-machine regenerate-certs [name]'.
 Be advised that this will trigger a Docker daemon restart which will stop running containers.
 ```
+
+Docker makes a lot of use of PKI. But more on that in a later tutorial.
 
 ## Regenerating the shared credentials on host and VM
 
@@ -77,6 +82,8 @@ export DOCKER_MACHINE_NAME="local"
 CONTAINER ID        IMAGE                   COMMAND CREATED     STATUS                   PORTS NAMES
 a806ece8493a        packetops/hello-world   "bash"  8 days ago  Exited (0) 8 days ago          gloomy_spence
 ```
+
+We can see that an instance is available to run (your output may be different). That image (`packetops/hello-world`) has been published to a public docker repository [hub.docker.com](https://hub.docker.com/r/packetops/hello-world/) so provided you have an Internet connection it will be pulled down upon demand without necessitating any intervention on your part.
 
 ## Finally executing a docker image 
 
