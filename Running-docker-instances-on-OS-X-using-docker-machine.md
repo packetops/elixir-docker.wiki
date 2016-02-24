@@ -68,7 +68,7 @@ export DOCKER_MACHINE_NAME="local"
 
 ### Evaluating the environment variables
 
-We evaluate the output from `docker-machine env local` - doing so sets the appropriate environment variables so that docker has access to the correct endpoints information and credentials to run docker instances.
+We evaluate the output from `docker-machine env local` - doing so sets the appropriate environment variables so that docker has access to the correct endpoint information and credentials which are needed in order to communicate with the docker daemon running on a particular VM and execute docker instances.
 
 ```
 [%]eval $(docker-machine env local)
