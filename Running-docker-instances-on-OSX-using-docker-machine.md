@@ -1,6 +1,13 @@
 ### Booting docker-machine
 
-The process we are going to follow is that we boot (or access a running instance) a docker-machine VM. We then run a docker image via the docker daemon on the docker-machine. Is that clear? Three layers of indirection (unless you run Linux).
+The process we are going to follow is that we boot (or access a running instance) of a docker-machine VM.
+This tutorial presumes you have already created an docker-machine instance called local.
+
+For the purposes of this tutorial it is not important whether the VM is running or stopped.
+
+If you have not already created a `docker-machine` instance called `local` - please follow the instructions [here](./Create-docker--machine-instance-local)
+
+We then run a docker image via the docker daemon on the docker-machine. Is that clear? Three layers of indirection (unless you run Linux).
 
 ### Discovering the environment
 
