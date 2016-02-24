@@ -75,7 +75,7 @@ export DOCKER_MACHINE_NAME="local"
 
 ### Evaluating the environment variables
 
-We evaluate the environment variables in order that docker knows the correct endpoints and credentials in order to run docker containers.
+We evaluate the output from `docker-machine env local` - doing so sets the appropriate environment variables so that docker has access to the correct endpoint information and credentials which are needed in order to communicate with the docker daemon running on a particular VM and execute docker instances.
 
 ```
 [%]eval $(docker-machine env local)
@@ -95,7 +95,8 @@ a806ece8493a        packetops/hello-world   "bash"  8 days ago  Exited (0) 8 day
 ```
 
 We can see from the command output that an instance is available to stopped.
-Your your output may be completely different but regardless of whether that container is on your machine - the image (`packetops/hello-world`) has been published to a public docker repository (https://hub.docker.com/r/packetops/hello-world/).
+
+Your output may be completely different but regardless of whether that container is on your machine - the image (`packetops/hello-world`) has been published to a public docker repository (https://hub.docker.com/r/packetops/hello-world/).
 
 Provided you have an Internet connection you can just run the following commands and the instance will be pulled down on demand without necessitating any further action on your part.
 
@@ -133,4 +134,5 @@ For more examples and ideas, visit:
 
 # Questions ?
 
-* how do I shut down the docker-machine VM ?
+* How do I shut down the docker-machine VM ? `docker-machine stop local`
+* How do I create a new docker-machine instance ? `docker-machine create -d vmwarefusion local`
