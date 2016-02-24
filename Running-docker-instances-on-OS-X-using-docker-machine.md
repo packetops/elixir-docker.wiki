@@ -126,4 +126,5 @@ For more examples and ideas, visit:
 
 # Questions ?
 
-* how do I shut down the docker-machine VM ?
+* How do I shut down the docker-machine VM ? `docker-machine stop local`
+* How do I create a new docker-machine instance ? `docker-machine create -d vmwarefusion local`
