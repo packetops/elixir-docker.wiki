@@ -1,5 +1,3 @@
-# Create the docker-machine instance called 'local'
-
 ### Caveats
 
 The AUFS storage driver works very badly. In fact running a JVM will deadlock the container,
