@@ -1,6 +1,7 @@
+Helpful gists
 
-
-https://gist.github.com/binarytemple/195153fc2dc4645a770c
+* https://gist.github.com/binarytemple/195153fc2dc4645a770c
+* https://gist.github.com/binarytemple/5b70d0d4074c138ced5d
 
 also on the docker-machine instance:
 
